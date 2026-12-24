@@ -13,11 +13,10 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       data-cursor="CHAT"
-      className="no-print fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-[#25D366] px-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0A0A0B] shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-transform hover:scale-105 sm:bottom-6 sm:right-6"
+      className="no-print fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#25D366] text-xs font-extrabold uppercase tracking-[0.12em] text-[#0A0A0B] shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-transform hover:scale-105 sm:bottom-6 sm:right-6 sm:w-auto sm:gap-2 sm:px-4"
     >
-      <MessageCircle className="h-4.5 w-4.5 shrink-0 fill-[#0A0A0B]/15" />
+      <MessageCircle className="h-5 w-5 shrink-0 fill-[#0A0A0B]/15 sm:h-4.5 sm:w-4.5" />
       <span className="hidden sm:inline">Chat on WhatsApp</span>
-      <span className="sm:hidden">Chat</span>
     </a>
   );
 }
