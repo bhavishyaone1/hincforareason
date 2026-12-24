@@ -14,11 +14,14 @@ export function BrushLoader() {
     if (prefersReduced) return;
 
     // Show once per browser session for crisp perceived speed on subsequent loads
-    const alreadySeen = sessionStorage.getItem("hinc_loader_seen");
-    if (alreadySeen) return;
+    try {
+      if (sessionStorage.getItem("hinc_loader_seen")) return;
+      sessionStorage.setItem("hinc_loader_seen", "1");
+    } catch {
+      return;
+    }
 
     setVisible(true);
-    sessionStorage.setItem("hinc_loader_seen", "1");
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -28,29 +31,29 @@ export function BrushLoader() {
       tl.fromTo(
         barRef.current,
         { scaleX: 0, transformOrigin: "left center" },
-        { scaleX: 1, duration: 0.72, ease: "power4.inOut" }
+        { scaleX: 1, duration: 0.56, ease: "power4.inOut" }
       )
         .fromTo(
           wordRef.current,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
-          "-=0.45"
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
+          "-=0.38"
         )
         .to(barRef.current, {
           scaleX: 0,
           transformOrigin: "right center",
-          duration: 0.5,
+          duration: 0.4,
           ease: "power4.inOut",
-          delay: 0.15,
+          delay: 0.1,
         })
         .to(
           rootRef.current,
           {
             yPercent: -100,
-            duration: 0.62,
+            duration: 0.48,
             ease: "expo.inOut",
           },
-          "-=0.3"
+          "-=0.25"
         );
     }, rootRef);
 

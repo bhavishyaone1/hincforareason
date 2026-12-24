@@ -216,13 +216,46 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Load live WhatsApp settings from Supabase `site_settings` (with env fallback)
+  // Load live WhatsApp settings from Supabase `site_settings` once per session (minimizes DB reads)
   useEffect(() => {
     if (!supabaseReady) return;
+    const WA_CACHE_KEY = "hinc_wa_settings_v1";
+    try {
+      const cached = sessionStorage.getItem(WA_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as {
+          ts: number;
+          whatsappGreeting: string;
+          whatsappShippingNote: string;
+        };
+        if (parsed && Date.now() - parsed.ts < 10 * 60 * 1000) {
+          setState((prev) => ({
+            ...prev,
+            siteContent: {
+              ...prev.siteContent,
+              whatsappGreeting: parsed.whatsappGreeting,
+              whatsappShippingNote: parsed.whatsappShippingNote,
+            },
+          }));
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     let active = true;
     fetchWhatsAppSettingsFromSupabase()
       .then((wa) => {
         if (!active) return;
+        try {
+          sessionStorage.setItem(
+            WA_CACHE_KEY,
+            JSON.stringify({ ts: Date.now(), ...wa })
+          );
+        } catch {
+          // Ignore storage errors
+        }
         setState((prev) => ({
           ...prev,
           siteContent: {
@@ -777,6 +810,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         whatsappGreeting: nextContent.whatsappGreeting,
         whatsappShippingNote: nextContent.whatsappShippingNote,
       });
+      try {
+        sessionStorage.setItem(
+          "hinc_wa_settings_v1",
+          JSON.stringify({
+            ts: Date.now(),
+            whatsappGreeting: nextContent.whatsappGreeting,
+            whatsappShippingNote: nextContent.whatsappShippingNote,
+          })
+        );
+      } catch {
+        // Ignore storage errors
+      }
     }
     showToast("Settings saved");
   };
