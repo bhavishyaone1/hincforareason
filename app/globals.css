@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-ink: #0a0a0b;
+  --color-ink-elevated: #121216;
+  --color-ink-surface: #16161c;
+  --color-violet: #7b1fff;
+  --color-orchid: #b65cff;
+  --color-indigo: #3a0ca3;
+  --color-paper: #f6f4f8;
+  --color-grey: #8a8a93;
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--ink);
+  color: var(--paper);
+  scroll-behavior: auto; /* Lenis drives smooth scroll */
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display typography utility */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+/* Subtle printed film-grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Endless marquee strip */
+@keyframes hinc-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hinc-marquee 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Zero-lag hardware SVG cursor (storefront desktop only) */
+@media (pointer: fine) {
+  body.hinc-cursor {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 9-6.2 1.3L9 20z' fill='%230A0A0B' stroke='%23F6F4F8' stroke-width='1.5' stroke-linejoin='miter'/%3E%3Ccircle cx='4' cy='3' r='2' fill='%23B65CFF'/%3E%3C/svg%3E") 4 3, auto;
+  }
+  body.hinc-cursor a,
+  body.hinc-cursor button,
+  body.hinc-cursor [role='button'],
+  body.hinc-cursor [data-cursor] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 9-6.2 1.3L9 20z' fill='%237B1FFF' stroke='%23F6F4F8' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 4 3, pointer;
+  }
+  body.hinc-cursor input,
+  body.hinc-cursor textarea,
+  body.hinc-cursor select {
+    cursor: text;
+  }
+}
+
+/* Product card 3D hover sheen */
+.card-hover-tilt {
+  transition: transform 0.35s var(--ease-raw), border-color 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.card-hover-tilt:hover {
+  border-color: rgba(123, 31, 255, 0.55);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--orchid);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #24242c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print helpers for Admin Invoice & Label */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0a0a0b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

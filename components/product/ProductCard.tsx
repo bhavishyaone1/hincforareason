@@ -1,0 +1,117 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Heart } from "lucide-react";
+import type { Product } from "@/lib/types";
+import { formatINR, getEffectivePricePaise, getTotalStock } from "@/lib/utils";
+import { useStore } from "@/lib/store";
+
+interface ProductCardProps {
+  product: Product;
+  className?: string;
+}
+
+export function ProductCard({ product, className = "" }: ProductCardProps) {
+  const { wishlist, toggleWishlist } = useStore();
+  const [hovered, setHovered] = useState(false);
+
+  const effective = getEffectivePricePaise(product);
+  const onSale = effective < product.pricePaise;
+  const totalStock = getTotalStock(product);
+  const primaryImg = product.images[0]?.url ?? "/images/product-heavy-hoodie.jpg";
+  const secondaryImg = product.images[1]?.url ?? primaryImg;
+  const isWished = wishlist.includes(product.id);
+
+  return (
+    <article
+      className={`group relative flex flex-col ${className}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <Link
+        href={`/product/${product.slug}`}
+        data-cursor="VIEW"
+        className="card-hover-tilt relative block aspect-[4/5] w-full overflow-hidden border border-white/10 bg-[#121216]"
+      >
+        {/* Primary Image */}
+        <img
+          src={primaryImg}
+          alt={product.name}
+          className={`h-full w-full object-cover transition-all duration-500 ease-out ${
+            hovered && secondaryImg !== primaryImg
+              ? "scale-105 opacity-0"
+              : "group-hover:scale-105 opacity-100"
+          }`}
+        />
+        {/* Hover Swap Image */}
+        {secondaryImg !== primaryImg && (
+          <img
+            src={secondaryImg}
+            alt={`${product.name} alternate view`}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
+              hovered ? "scale-105 opacity-100" : "scale-100 opacity-0"
+            }`}
+          />
+        )}
+
+        {/* Signature Violet Corner Sheen matching mockup */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-[#7B1FFF]/18 opacity-60 transition-opacity duration-300 group-hover:opacity-90"
+          aria-hidden="true"
+        />
+
+        {/* Badge bottom-left matching mockup */}
+        <div className="absolute bottom-3 left-3 flex items-center gap-2">
+          {totalStock === 0 ? (
+            <span className="bg-[#0A0A0B]/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8A93]">
+              SOLD OUT
+            </span>
+          ) : product.badge ? (
+            <span className="bg-[#7B1FFF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+              {product.badge}
+            </span>
+          ) : null}
+          {totalStock > 0 && totalStock <= 10 && (
+            <span className="bg-[#0A0A0B]/85 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#B65CFF]">
+              {totalStock} LEFT
+            </span>
+          )}
+        </div>
+      </Link>
+
+      {/* Wishlist toggle */}
+      <button
+        type="button"
+        onClick={() => toggleWishlist(product.id)}
+        aria-label={isWished ? "Remove from wishlist" : "Add to wishlist"}
+        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center bg-[#0A0A0B]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#7B1FFF]"
+      >
+        <Heart className={`h-3.5 w-3.5 ${isWished ? "fill-[#B65CFF] text-[#B65CFF]" : ""}`} />
+      </button>
+
+      {/* Meta */}
+      <div className="mt-3 flex items-baseline justify-between gap-2">
+        <Link
+          href={`/product/${product.slug}`}
+          className="truncate text-sm font-semibold text-[#F6F4F8] transition-colors group-hover:text-[#B65CFF]"
+        >
+          {product.name}
+        </Link>
+        <div className="flex shrink-0 items-baseline gap-2">
+          {onSale && (
+            <span className="text-xs text-[#8A8A93] line-through">
+              {formatINR(product.pricePaise)}
+            </span>
+          )}
+          <span className="text-sm font-semibold text-[#F6F4F8]">
+            {formatINR(effective)}
+          </span>
+        </div>
+      </div>
+      <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[#8A8A93]">
+        {product.category}
+      </p>
+    </article>
+  );
+}

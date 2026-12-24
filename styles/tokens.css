@@ -1,0 +1,34 @@
+/* HINC Store — Official Design Tokens */
+:root {
+  /* Core Palette */
+  --ink: #0a0a0b;
+  --ink-elevated: #121216;
+  --ink-surface: #16161c;
+  --violet: #7b1fff;
+  --orchid: #b65cff;
+  --indigo: #3a0ca3;
+  --paper: #f6f4f8;
+  --paper-muted: #ebe7f0;
+  --grey: #8a8a93;
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --line-light: rgba(10, 10, 11, 0.12);
+
+  /* Typography */
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-raw: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.87, 0, 0.13, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 820ms;
+
+  /* Layout */
+  --nav-height: 68px;
+  --container-max: 1440px;
+
+  /* Shadows / Glows */
+  --glow-violet: 0 0 42px rgba(123, 31, 255, 0.38);
+  --glow-orchid: 0 0 28px rgba(182, 92, 255, 0.28);
+}
