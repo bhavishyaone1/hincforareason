@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Lock, MapPin } from "lucide-react";
 import { HincLogo } from "@/components/ui/HincLogo";
 
 export default function AboutPage() {
@@ -54,12 +54,20 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-        <div className="mt-12">
+        <div className="mt-12 flex flex-wrap items-center gap-3">
           <Link
             href="/shop"
             className="inline-block bg-[#7B1FFF] px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white hover:bg-[#B65CFF]"
           >
             Explore Drop 01
+          </Link>
+          <Link
+            href="/admin/login"
+            rel="nofollow"
+            className="inline-flex items-center gap-2 border border-white/15 px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#8A8A93] transition-colors hover:border-[#7B1FFF] hover:text-white"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            Admin Portal
           </Link>
         </div>
       </section>

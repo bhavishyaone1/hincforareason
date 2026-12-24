@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Lock, MapPin } from "lucide-react";
 import { InstagramIcon } from "./InstagramIcon";
 import { useStore } from "@/lib/store";
 
@@ -121,7 +121,17 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#8A8A93] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} HINC. All rights reserved.</p>
-          <p>Order directly on WhatsApp · UPI · Bank Transfer · COD</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>Order directly on WhatsApp · UPI · Bank Transfer · COD</p>
+            <Link
+              href="/admin/login"
+              rel="nofollow"
+              className="inline-flex items-center gap-1.5 border border-white/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A8A93] transition-colors hover:border-[#7B1FFF] hover:text-white"
+            >
+              <Lock className="h-3 w-3" />
+              Admin Portal
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
