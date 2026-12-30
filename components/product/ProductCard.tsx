@@ -22,7 +22,15 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
   const primaryImg = product.images[0]?.url ?? "/images/product-heavy-hoodie.jpg";
   const secondaryImg = product.images[1]?.url ?? primaryImg;
   const isWished = wishlist.includes(product.id);
-  const quickSizes = product.variants.slice(0, 5);
+  // Deduplicate quick-add buttons by size (preferring in-stock variants)
+  const quickSizeMap = new Map<string, typeof product.variants[number]>();
+  for (const v of product.variants) {
+    const existing = quickSizeMap.get(v.size);
+    if (!existing || (existing.stock <= 0 && v.stock > 0)) {
+      quickSizeMap.set(v.size, v);
+    }
+  }
+  const quickSizes = Array.from(quickSizeMap.values()).slice(0, 5);
 
   return (
     <article

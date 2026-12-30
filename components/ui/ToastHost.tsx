@@ -7,7 +7,7 @@ export function ToastHost() {
   const { toast } = useStore();
 
   return (
-    <div className="pointer-events-none fixed bottom-6 right-6 z-[90]">
+    <div className="pointer-events-none fixed bottom-20 left-4 z-[90] max-w-[calc(100vw-2rem)] sm:bottom-6 sm:left-6">
       <AnimatePresence>
         {toast && (
           <motion.div
