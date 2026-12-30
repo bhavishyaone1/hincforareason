@@ -315,6 +315,66 @@ export function HomeClient() {
         </div>
       </section>
 
+      {/* SHOP BY CATEGORY — 1-Tap Instagram Navigation */}
+      <section className="border-b border-white/10 bg-[#0A0A0B] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B65CFF]">
+                Jump Straight In
+              </p>
+              <h2 className="font-display mt-2 text-4xl text-[#F6F4F8] sm:text-5xl">
+                SHOP BY CATEGORY
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A8A93] hover:text-white"
+            >
+              All ({publishedProducts.length}) →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {[
+              { name: "Hoodies", tag: "480 GSM Fleece", img: "/images/product-heavy-hoodie.jpg" },
+              { name: "Tees", tag: "280 GSM Oversized", img: "/images/product-oversized-tee.jpg" },
+              { name: "Cargos", tag: "Articulated Utility", img: "/images/product-cargo-pants.jpg" },
+              { name: "Sneakers", tag: "Sculpted Footwear", img: "/images/product-runner-sneaker.jpg" },
+            ].map((cat) => {
+              const count = publishedProducts.filter((p) => p.category === cat.name).length;
+              return (
+                <Link
+                  key={cat.name}
+                  href={`/shop?category=${encodeURIComponent(cat.name)}`}
+                  data-cursor="BROWSE"
+                  className="group relative aspect-[4/5] overflow-hidden border border-white/10 bg-[#121216] transition-colors hover:border-[#7B1FFF]"
+                >
+                  <img
+                    src={cat.img}
+                    alt={cat.name}
+                    className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B65CFF]">
+                        {cat.tag}
+                      </p>
+                      <h3 className="font-display mt-1 text-3xl leading-none text-white sm:text-4xl">
+                        {cat.name}
+                      </h3>
+                    </div>
+                    <span className="border border-white/20 bg-[#0A0A0B]/80 px-2 py-1 font-mono text-[10px] text-white/90">
+                      {count}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* FULL PRODUCT GRID */}
       <section className="border-b border-white/10 bg-[#0A0A0B] py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">

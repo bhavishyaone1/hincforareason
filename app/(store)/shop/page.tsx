@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { useStore } from "@/lib/store";
@@ -16,6 +16,9 @@ function ShopContent() {
 
   const { products } = useStore();
   const [category, setCategory] = useState(initialCategory);
+  useEffect(() => {
+    setCategory(searchParams.get("category") || "All");
+  }, [searchParams]);
   const [size, setSize] = useState("All");
   const [maxPrice, setMaxPrice] = useState(12000);
   const [sort, setSort] = useState<"featured" | "price-asc" | "price-desc" | "newest">("featured");

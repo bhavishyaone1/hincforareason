@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { formatINR } from "@/lib/utils";
+import { formatINR, getEffectivePricePaise, getTotalStock } from "@/lib/utils";
 
 export function CartDrawer() {
   const {
@@ -16,7 +16,14 @@ export function CartDrawer() {
     removeFromCart,
     siteContent,
     setBuyNowItem,
+    products,
+    addToCart,
   } = useStore();
+
+  const cartIds = new Set(cart.map((c) => c.productId));
+  const suggestions = products
+    .filter((p) => p.status === "published" && !cartIds.has(p.id) && getTotalStock(p) > 0)
+    .slice(0, 2);
 
   const threshold = siteContent.freeShippingThresholdPaise;
   const remaining = Math.max(0, threshold - cartSubtotalPaise);
@@ -165,6 +172,56 @@ export function CartDrawer() {
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {/* Quick-add Complete Your Fit upsell */}
+              {cart.length > 0 && suggestions.length > 0 && (
+                <div className="mt-7 border-t border-white/10 pt-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B65CFF]">
+                    Complete Your Fit
+                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    {suggestions.map((sug) => {
+                      const firstVar = sug.variants.find((v) => v.stock > 0) ?? sug.variants[0];
+                      const price = getEffectivePricePaise(sug);
+                      return (
+                        <div
+                          key={sug.id}
+                          className="flex items-center gap-3 border border-white/10 bg-[#121216] p-2.5"
+                        >
+                          <img
+                            src={sug.images[0]?.url}
+                            alt={sug.name}
+                            className="h-12 w-10 shrink-0 object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={`/product/${sug.slug}`}
+                              onClick={() => setIsCartOpen(false)}
+                              className="block truncate text-xs font-semibold text-white hover:text-[#B65CFF]"
+                            >
+                              {sug.name}
+                            </Link>
+                            <p className="text-[11px] text-[#8A8A93]">
+                              {formatINR(price)} · {firstVar?.size}
+                            </p>
+                          </div>
+                          {firstVar && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                addToCart(sug, firstVar.size, firstVar.colour, 1)
+                              }
+                              className="shrink-0 border border-white/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#7B1FFF] hover:bg-[#7B1FFF]"
+                            >
+                              + Add
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </div>
 

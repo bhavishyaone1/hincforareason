@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   Heart,
+  MapPin,
   MessageCircle,
   Rotate3d,
   Ruler,
   Share2,
   ShieldCheck,
+  Sparkles,
   Star,
   Truck,
   X,
@@ -64,6 +66,25 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const [revRating, setRevRating] = useState(5);
   const [revTitle, setRevTitle] = useState("");
   const [revBody, setRevBody] = useState("");
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  const ctaBlockRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ctaBlockRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [product.id]);
+
+  const isFootwear = product.category === "Sneakers";
+  const fitLabels = isFootwear
+    ? ["Snug", "True to Size", "Roomy"]
+    : ["Slim", "Regular", "Relaxed", "Boxy Oversized"];
+  const activeFitIndex = isFootwear ? 1 : 3;
 
   useEffect(() => {
     setActiveImageIdx(0);
@@ -398,10 +419,36 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 </span>
               )}
             </p>
+
+            {/* Fit Confidence Scale */}
+            <div className="mt-4 border border-white/10 bg-[#121216] p-3.5">
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em]">
+                <span className="text-[#8A8A93]">Fit Profile</span>
+                <span className="text-[#B65CFF]">{fitLabels[activeFitIndex]}</span>
+              </div>
+              <div className="mt-2.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${fitLabels.length}, minmax(0, 1fr))` }}>
+                {fitLabels.map((lbl, idx) => (
+                  <div key={lbl} className="space-y-1.5">
+                    <div
+                      className={`h-1.5 w-full ${
+                        idx === activeFitIndex ? "bg-[#7B1FFF]" : "bg-white/10"
+                      }`}
+                    />
+                    <p
+                      className={`truncate text-center text-[9px] uppercase tracking-[0.06em] ${
+                        idx === activeFitIndex ? "font-bold text-white" : "text-[#8A8A93]"
+                      }`}
+                    >
+                      {lbl}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Primary CTAs: Buy Now (WhatsApp Checkout) + Add to Cart */}
-          <div className="mt-7 space-y-3">
+          <div ref={ctaBlockRef} className="mt-7 space-y-3">
             {currentStock > 0 ? (
               <>
                 <button
@@ -451,17 +498,33 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               Ask a sizing question on WhatsApp
             </a>
 
-            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[11px] text-[#8A8A93]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#B65CFF]" />
-                Order confirmed on WhatsApp
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="h-3.5 w-3.5 text-[#B65CFF]" />
-                UPI / bank / COD settled in chat
-              </span>
-              <span>7-day size exchange</span>
+            <div className="mt-2 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
+              <div className="border border-white/10 bg-[#121216] px-2 py-2.5">
+                <MapPin className="mx-auto h-3.5 w-3.5 text-[#B65CFF]" />
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+                  Sector 7 Store
+                </p>
+                <p className="text-[9px] text-[#8A8A93]">Faridabad</p>
+              </div>
+              <div className="border border-white/10 bg-[#121216] px-2 py-2.5">
+                <Sparkles className="mx-auto h-3.5 w-3.5 text-[#B65CFF]" />
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+                  Custom Fit
+                </p>
+                <p className="text-[9px] text-[#8A8A93]">Available</p>
+              </div>
+              <div className="border border-white/10 bg-[#121216] px-2 py-2.5">
+                <ShieldCheck className="mx-auto h-3.5 w-3.5 text-[#B65CFF]" />
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+                  7-Day Swap
+                </p>
+                <p className="text-[9px] text-[#8A8A93]">Easy Exchange</p>
+              </div>
             </div>
+            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#8A8A93]">
+              <Truck className="h-3.5 w-3.5 text-[#B65CFF]" />
+              Dispatches in 24–48 hrs · UPI, bank transfer or COD in WhatsApp
+            </p>
           </div>
 
           {/* Reviews */}
@@ -643,6 +706,45 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 Our apparel runs boxy and slightly oversized. Take your usual size for the intended HINC drape or size down once for a closer fit.
               </p>
             </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* Sticky Mobile Bottom Buy Bar (shows after scrolling past main CTAs) */}
+      <AnimatePresence>
+        {showStickyBar && (
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-[#0A0A0B]/95 px-4 py-3 backdrop-blur-md md:hidden"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-white">{product.name}</p>
+                <p className="text-[11px] text-[#B65CFF]">
+                  {formatExactINR(effectivePrice)} · Size {selectedSize}
+                </p>
+              </div>
+              {currentStock > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="inline-flex h-11 shrink-0 items-center gap-1.5 bg-[#25D366] px-5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0A0A0B]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Buy Now
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => ctaBlockRef.current?.scrollIntoView({ behavior: "smooth" })}
+                  className="h-11 shrink-0 bg-[#F6F4F8] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0B]"
+                >
+                  Notify Me
+                </button>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
