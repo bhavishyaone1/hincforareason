@@ -13,7 +13,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, className = "" }: ProductCardProps) {
-  const { wishlist, toggleWishlist } = useStore();
+  const { wishlist, toggleWishlist, addToCart } = useStore();
   const [hovered, setHovered] = useState(false);
 
   const effective = getEffectivePricePaise(product);
@@ -22,6 +22,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
   const primaryImg = product.images[0]?.url ?? "/images/product-heavy-hoodie.jpg";
   const secondaryImg = product.images[1]?.url ?? primaryImg;
   const isWished = wishlist.includes(product.id);
+  const quickSizes = product.variants.slice(0, 5);
 
   return (
     <article
@@ -29,6 +30,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
+      <div className="relative">
       <Link
         href={`/product/${product.slug}`}
         data-cursor="VIEW"
@@ -62,7 +64,11 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
         />
 
         {/* Badge bottom-left matching mockup */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-2">
+        <div
+          className={`absolute bottom-3 left-3 flex items-center gap-2 transition-opacity duration-200 ${
+            totalStock > 0 ? "md:group-hover:opacity-0" : ""
+          }`}
+        >
           {totalStock === 0 ? (
             <span className="bg-[#0A0A0B]/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8A93]">
               SOLD OUT
@@ -79,6 +85,40 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
           )}
         </div>
       </Link>
+
+      {/* Desktop Hover Quick-Add Size Drawer (flush to image bottom) */}
+      {totalStock > 0 && quickSizes.length > 0 && (
+        <div className="pointer-events-none absolute inset-x-[1px] bottom-[1px] z-10 hidden translate-y-2 border-t border-white/15 bg-[#0A0A0B]/92 px-2.5 py-2.5 opacity-0 backdrop-blur-md transition-all duration-200 ease-out md:block md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <p className="mb-1.5 text-center text-[9px] font-bold uppercase tracking-[0.18em] text-[#8A8A93]">
+            Quick Add Size
+          </p>
+          <div className="flex flex-wrap justify-center gap-1">
+            {quickSizes.map((v) => {
+              const out = v.stock <= 0;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  disabled={out}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    addToCart(product, v.size, v.colour, 1);
+                  }}
+                  className={`min-w-[34px] border px-2 py-1 text-[10px] font-bold uppercase transition-colors ${
+                    out
+                      ? "cursor-not-allowed border-white/10 text-[#8A8A93]/50 line-through"
+                      : "border-white/20 text-white hover:border-[#7B1FFF] hover:bg-[#7B1FFF]"
+                  }`}
+                >
+                  {v.size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      </div>
 
       {/* Wishlist toggle */}
       <button

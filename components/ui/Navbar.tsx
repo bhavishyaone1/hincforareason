@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +19,8 @@ export function Navbar() {
   const pathname = usePathname();
   const { cartCount, setIsCartOpen, setIsSearchOpen } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   return (
     <header className="sticky top-0 z-50 h-[68px] w-full border-b border-white/10 bg-[#0A0A0B]/92 backdrop-blur-md">
@@ -127,6 +129,13 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* GPU-accelerated electric-violet scroll progress hairline */}
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#3A0CA3] via-[#7B1FFF] to-[#B65CFF]"
+      />
     </header>
   );
 }

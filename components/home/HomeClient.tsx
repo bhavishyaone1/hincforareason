@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ArrowUpRight, Clock, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { StoreMapCard } from "@/components/ui/StoreMapCard";
 import { useStore } from "@/lib/store";
@@ -26,6 +26,7 @@ export function HomeClient() {
   const logoMarkRef = useRef<HTMLDivElement>(null);
   const pinSectionRef = useRef<HTMLElement>(null);
   const pinTrackRef = useRef<HTMLDivElement>(null);
+  const dropProgressRef = useRef<HTMLDivElement>(null);
 
   const publishedProducts = useMemo(
     () => products.filter((p) => p.status === "published"),
@@ -94,6 +95,23 @@ export function HomeClient() {
             invalidateOnRefresh: true,
           },
         });
+
+        if (dropProgressRef.current) {
+          gsap.fromTo(
+            dropProgressRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top top+=68",
+                end: "bottom bottom",
+                scrub: 0.75,
+              },
+            }
+          );
+        }
       });
     });
 
@@ -159,6 +177,26 @@ export function HomeClient() {
                 View Drops
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </div>
+
+            {/* Instant Trust Proof Strip Above the Fold */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-[11px] uppercase tracking-[0.12em] text-[#8A8A93]">
+              <span className="inline-flex items-center gap-1.5 text-[#F6F4F8]/85">
+                <MapPin className="h-3 w-3 text-[#B65CFF]" />
+                Sector 7, Faridabad
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#F6F4F8]/85">
+                <Sparkles className="h-3 w-3 text-[#B65CFF]" />
+                Custom Sizing
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#F6F4F8]/85">
+                <ShieldCheck className="h-3 w-3 text-[#B65CFF]" />
+                7-Day Exchange
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#F6F4F8]/85">
+                <MessageCircle className="h-3 w-3 text-[#25D366]" />
+                WhatsApp Ordering
+              </span>
             </div>
           </div>
 
@@ -254,6 +292,17 @@ export function HomeClient() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          {/* Desktop Horizontal Scrub Progress Rail */}
+          <div className="mx-auto mt-7 hidden w-full max-w-[1440px] px-8 lg:block">
+            <div className="h-[2px] w-full overflow-hidden bg-white/10">
+              <div
+                ref={dropProgressRef}
+                className="h-full origin-left bg-gradient-to-r from-[#3A0CA3] via-[#7B1FFF] to-[#B65CFF]"
+                style={{ transform: "scaleX(0)" }}
+              />
+            </div>
           </div>
         </div>
       </section>
