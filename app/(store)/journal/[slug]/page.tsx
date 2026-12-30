@@ -14,9 +14,31 @@ export default function ArticleDetailPage({
   const { slug } = use(params);
   const { articles } = useStore();
   const article = useMemo(
-    () => articles.find((a) => a.slug === slug) ?? articles[0],
+    () => articles.find((a) => a.slug === slug) ?? null,
     [articles, slug]
   );
+
+  if (!article) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#B65CFF]">
+          404 · Story Not Found
+        </p>
+        <h1 className="font-display mt-3 text-5xl text-white">
+          ARTICLE UNAVAILABLE
+        </h1>
+        <p className="mt-3 text-sm text-[#8A8A93]">
+          This journal entry may have been moved or removed.
+        </p>
+        <Link
+          href="/journal"
+          className="mt-7 inline-block bg-[#7B1FFF] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white hover:bg-[#B65CFF]"
+        >
+          Back to Journal
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-8 sm:py-16">

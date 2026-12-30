@@ -115,6 +115,8 @@ export function CartDrawer() {
                         <img
                           src={item.imageUrl}
                           alt={item.name}
+                          loading="eager"
+                          decoding="sync"
                           className="h-full w-full object-cover"
                         />
                       </Link>
@@ -192,6 +194,8 @@ export function CartDrawer() {
                           <img
                             src={sug.images[0]?.url}
                             alt={sug.name}
+                            loading="eager"
+                            decoding="sync"
                             className="h-12 w-10 shrink-0 object-cover"
                           />
                           <div className="min-w-0 flex-1">

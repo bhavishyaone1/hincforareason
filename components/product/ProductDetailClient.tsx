@@ -37,10 +37,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     showToast,
   } = useStore();
 
-  const product = useMemo(
-    () => products.find((p) => p.slug === slug) ?? products[0],
+  const matchedProduct = useMemo(
+    () => products.find((p) => p.slug === slug) ?? null,
     [products, slug]
   );
+  const product = matchedProduct ?? products[0];
 
   const uniqueColours = useMemo(() => {
     const map = new Map<string, string>();
@@ -182,6 +183,28 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   };
 
   const activeImg = product.images[activeImageIdx] ?? product.images[0];
+
+  if (!matchedProduct) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#B65CFF]">
+          404 · Piece Not Found
+        </p>
+        <h1 className="font-display mt-3 text-5xl text-white">
+          PRODUCT UNAVAILABLE
+        </h1>
+        <p className="mt-3 text-sm text-[#8A8A93]">
+          This drop item may have sold out or moved. Explore what&apos;s live now.
+        </p>
+        <Link
+          href="/shop"
+          className="mt-7 inline-block bg-[#7B1FFF] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white hover:bg-[#B65CFF]"
+        >
+          Browse Shop
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12">

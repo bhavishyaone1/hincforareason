@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   CheckCircle2,
   Download,
@@ -48,9 +48,7 @@ export default function AdminOrdersPage() {
   const [noteDraft, setNoteDraft] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  useEffect(() => {
-    void refreshOrders();
-  }, [refreshOrders]);
+  // AdminLayout already refreshes orders on navigation; use the Refresh button for manual reloads.
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
