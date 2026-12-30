@@ -73,8 +73,8 @@ export function CartDrawer() {
             <div className="border-b border-white/10 bg-[#121216] px-6 py-3">
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#F6F4F8]/90">
                 {remaining === 0
-                  ? "Unlocked: Free Express Shipping"
-                  : `Add ${formatINR(remaining)} more for free shipping`}
+                  ? "Free Express Shipping Eligible (confirmed on WhatsApp)"
+                  : `Add ${formatINR(remaining)} more for free shipping eligibility`}
               </p>
               <div className="mt-2 h-1 w-full bg-white/10">
                 <div

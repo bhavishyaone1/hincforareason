@@ -82,8 +82,9 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
   const isFootwear = product.category === "Sneakers";
   const fitLabels = isFootwear
-    ? ["Snug", "True to Size", "Roomy"]
-    : ["Slim", "Regular", "Relaxed", "Boxy Oversized"];
+    ? ["Snug", "True Size", "Roomy"]
+    : ["Slim", "Regular", "Relaxed", "Boxy"];
+  const fitSummary = isFootwear ? "True to Size" : "Boxy Oversized";
   const activeFitIndex = isFootwear ? 1 : 3;
 
   useEffect(() => {
@@ -424,7 +425,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
             <div className="mt-4 border border-white/10 bg-[#121216] p-3.5">
               <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em]">
                 <span className="text-[#8A8A93]">Fit Profile</span>
-                <span className="text-[#B65CFF]">{fitLabels[activeFitIndex]}</span>
+                <span className="text-[#B65CFF]">{fitSummary}</span>
               </div>
               <div className="mt-2.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${fitLabels.length}, minmax(0, 1fr))` }}>
                 {fitLabels.map((lbl, idx) => (
@@ -633,13 +634,13 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
       {/* Complete The Look */}
       <section className="mt-20 border-t border-white/10 pt-14">
-        <div className="mb-8 flex items-end justify-between">
-          <h2 className="font-display text-4xl text-white sm:text-5xl">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="font-display text-3xl text-white sm:text-5xl">
             COMPLETE THE LOOK
           </h2>
           <Link
             href="/shop"
-            className="text-xs font-bold uppercase tracking-[0.16em] text-[#B65CFF] hover:text-white"
+            className="shrink-0 whitespace-nowrap text-xs font-bold uppercase tracking-[0.16em] text-[#B65CFF] hover:text-white"
           >
             View All →
           </Link>

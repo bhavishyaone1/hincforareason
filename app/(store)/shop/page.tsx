@@ -51,7 +51,7 @@ function ShopContent() {
       <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#B65CFF]">
-            HINC Catalog · {filtered.length} Pieces
+            HINC Catalog · {filtered.length} {filtered.length === 1 ? "Piece" : "Pieces"}
           </p>
           <h1 className="font-display mt-2 text-5xl text-[#F6F4F8] sm:text-7xl">
             SHOP ALL
