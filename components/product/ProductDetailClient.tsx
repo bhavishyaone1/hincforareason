@@ -126,8 +126,12 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         // Fallback to clipboard
       }
     }
-    await navigator.clipboard.writeText(url);
-    showToast("Product link copied — ready to paste on Instagram or WhatsApp");
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Product link copied — ready to paste on Instagram or WhatsApp");
+    } catch {
+      showToast("Copy this page link from your browser bar to share");
+    }
   };
 
   const handleReviewSubmit = (e: React.FormEvent) => {

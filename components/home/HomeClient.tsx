@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight, Clock, MapPin, MessageCircle, Star } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { StoreMapCard } from "@/components/ui/StoreMapCard";
 import { useStore } from "@/lib/store";
 import { buildGeneralChatRedirectUrl } from "@/lib/whatsapp";
 import { BrushLoader } from "@/components/motion/BrushLoader";
@@ -518,23 +519,14 @@ export function HomeClient() {
               </div>
             </div>
 
-            {/* Interactive Google Map */}
-            <div className="relative min-h-[320px] border-t border-white/10 bg-[#0A0A0B] lg:col-span-7 lg:min-h-[420px] lg:border-l lg:border-t-0">
-              {siteContent.googleMapsEmbedUrl ? (
-                <iframe
-                  title="HINC Store — Visit Us"
-                  src={siteContent.googleMapsEmbedUrl}
-                  className="h-full min-h-[320px] w-full border-0 lg:min-h-[420px]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center p-8 text-center">
-                  <MapPin className="h-10 w-10 text-[#B65CFF]" />
-                  <p className="mt-3 text-sm text-[#8A8A93]">Open in Google Maps for exact directions.</p>
-                </div>
-              )}
+            {/* Custom Zero-Error Store Pin Card */}
+            <div className="relative border-t border-white/10 lg:col-span-7 lg:border-l lg:border-t-0">
+              <StoreMapCard
+                shopName={siteContent.shopName}
+                shopCity={siteContent.shopCity}
+                shopAddress={siteContent.shopAddress}
+                googleMapsUrl={siteContent.googleMapsUrl}
+              />
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { StoreMapCard } from "@/components/ui/StoreMapCard";
 import { useStore } from "@/lib/store";
 import { buildGeneralChatRedirectUrl } from "@/lib/whatsapp";
 
@@ -19,10 +20,6 @@ export default function ContactPage() {
     setEmail("");
     setMessage("");
   };
-
-  const hasSafeEmbed =
-    siteContent.googleMapsEmbedUrl.startsWith("https://maps.google.com/") ||
-    siteContent.googleMapsEmbedUrl.startsWith("https://www.google.com/maps");
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16">
@@ -137,35 +134,15 @@ export default function ContactPage() {
           </form>
         </div>
 
-        {/* Live Google Map Embed — Sector 7, Faridabad */}
+        {/* Custom Zero-Error Store Pin Card — Sector 7, Faridabad */}
         <div className="overflow-hidden border border-white/10 bg-[#121216] lg:col-span-7">
-          {hasSafeEmbed ? (
-            <iframe
-              title="HINC Store Location — Sector 7, Faridabad"
-              src={siteContent.googleMapsEmbedUrl}
-              className="h-[420px] w-full border-0 lg:h-full lg:min-h-[560px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          ) : (
-            <div className="flex h-80 flex-col items-center justify-center p-8 text-center">
-              <MapPin className="h-10 w-10 text-[#B65CFF]" />
-              <p className="font-display mt-3 text-3xl text-white">
-                {siteContent.shopCity}
-              </p>
-              {siteContent.googleMapsUrl && (
-                <a
-                  href={siteContent.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex h-11 items-center gap-2 bg-[#7B1FFF] px-6 text-xs font-bold uppercase tracking-[0.16em] text-white"
-                >
-                  Open in Google Maps <ArrowUpRight className="h-4 w-4" />
-                </a>
-              )}
-            </div>
-          )}
+          <StoreMapCard
+            shopName={siteContent.shopName}
+            shopCity={siteContent.shopCity}
+            shopAddress={siteContent.shopAddress}
+            googleMapsUrl={siteContent.googleMapsUrl}
+            className="h-full lg:min-h-[560px]"
+          />
         </div>
       </div>
     </div>

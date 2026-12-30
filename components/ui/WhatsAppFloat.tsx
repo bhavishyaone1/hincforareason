@@ -1,9 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { buildGeneralChatRedirectUrl } from "@/lib/whatsapp";
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  // Hide on checkout & admin so it never overlaps primary action buttons
+  if (pathname?.startsWith("/checkout") || pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   const href = buildGeneralChatRedirectUrl();
 
   return (

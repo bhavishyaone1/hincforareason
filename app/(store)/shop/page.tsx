@@ -58,7 +58,7 @@ function ShopContent() {
           <button
             type="button"
             onClick={() => setFiltersOpen((v) => !v)}
-            className="inline-flex h-10 items-center gap-2 border border-white/20 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-white md:hidden"
+            className="inline-flex h-10 box-border items-center gap-2 border border-white/20 px-4 text-xs font-semibold leading-none uppercase tracking-[0.14em] text-white md:hidden"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filters
@@ -67,7 +67,7 @@ function ShopContent() {
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
             aria-label="Sort products"
-            className="h-10 border border-white/15 bg-[#121216] px-4 text-xs font-medium uppercase tracking-[0.12em] text-white focus:border-[#7B1FFF] focus:outline-none"
+            className="h-10 box-border border border-white/15 bg-[#121216] px-4 text-xs font-medium leading-none uppercase tracking-[0.12em] text-white focus:border-[#7B1FFF] focus:outline-none"
           >
             <option value="featured">Sort: Featured</option>
             <option value="newest">Sort: Newest</option>
