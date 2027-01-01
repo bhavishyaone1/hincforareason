@@ -360,10 +360,20 @@ export default function AdminDashboardPage() {
         {/* Add Product + Audit Log */}
         <div className="space-y-6 xl:col-span-5">
           <div className="border border-black/10 bg-[#F6F4F8] p-6 text-[#0A0A0B]">
-            <h2 className="font-display text-2xl text-[#0A0A0B]">ADD PRODUCT</h2>
-            <p className="mt-1 text-xs text-[#8A8A93]">
-              Publish directly to the live storefront catalog.
-            </p>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="font-display text-2xl text-[#0A0A0B]">QUICK ADD</h2>
+                <p className="mt-0.5 text-xs text-[#8A8A93]">
+                  Add a drop piece fast — or open Full Studio for preview &amp; colours.
+                </p>
+              </div>
+              <Link
+                href="/admin/products"
+                className="shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7B1FFF] hover:underline"
+              >
+                Full Studio →
+              </Link>
+            </div>
 
             <div className="mt-5 space-y-4">
               <div>
@@ -415,7 +425,25 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#0A0A0B]/80">Sizes &amp; stock per size</label>
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-xs font-medium text-[#0A0A0B]/80">Sizes &amp; stock</label>
+                  <div className="flex gap-1">
+                    {[
+                      { label: "S–XL", val: "S:10, M:15, L:12, XL:8" },
+                      { label: "28–34", val: "28:8, 30:10, 32:10, 34:6" },
+                      { label: "UK 7–10", val: "UK 7:6, UK 8:8, UK 9:8, UK 10:5" },
+                    ].map((pk) => (
+                      <button
+                        key={pk.label}
+                        type="button"
+                        onClick={() => setSizesInput(pk.val)}
+                        className="border border-black/15 bg-white px-2 py-0.5 text-[9px] font-bold uppercase hover:border-[#7B1FFF] hover:text-[#7B1FFF]"
+                      >
+                        {pk.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <input
                   value={sizesInput}
                   onChange={(e) => setSizesInput(e.target.value)}
